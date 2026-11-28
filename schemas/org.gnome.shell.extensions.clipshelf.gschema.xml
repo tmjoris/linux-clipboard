@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<schemalist gettext-domain="clipshelf">
+  <schema id="org.gnome.shell.extensions.clipshelf" path="/org/gnome/shell/extensions/clipshelf/">
+    <key name="toggle-shortcut" type="as">
+      <!-- Not Super+V: GNOME Shell already uses it to open the notification list. -->
+      <default><![CDATA[['<Super><Shift>v']]]></default>
+      <summary>Open clipboard history</summary>
+      <description>Keyboard shortcut that opens and closes the clipboard history popup.</description>
+    </key>
+    <key name="history-size" type="i">
+      <range min="5" max="500"/>
+      <default>50</default>
+      <summary>History size</summary>
+      <description>How many unpinned items to keep. Pinned items are always kept.</description>
+    </key>
+    <key name="auto-paste" type="b">
+      <default>true</default>
+      <summary>Paste automatically</summary>
+      <description>Paste the chosen item into the window that had focus, instead of only copying it.</description>
+    </key>
+    <key name="paused" type="b">
+      <default>false</default>
+      <summary>Private mode</summary>
+      <description>When on, new copies are not saved to the history.</description>
+    </key>
+  </schema>
+</schemalist>

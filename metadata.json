@@ -1,0 +1,10 @@
+{
+  "uuid": "clipshelf@maxmuthee.github.io",
+  "name": "Clipshelf",
+  "description": "Clipboard history in a keyboard-first popup. Press Super+Shift+V, type to search, and press Enter to paste.\n\nHistory is kept in memory only and is never written to disk. Copies that password managers mark as secret are never saved, and a private mode pauses saving entirely.\n\nThe extension stays enabled on the lock screen only so that your history survives locking. While the screen is locked nothing is saved and the shortcut does nothing.",
+  "shell-version": ["46", "47", "48", "49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.clipshelf",
+  "gettext-domain": "clipshelf",
+  "session-modes": ["user", "unlock-dialog"],
+  "version-name": "0.1.0"
+}

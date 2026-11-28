@@ -1,0 +1,94 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Colours come from the Shell theme through .popup-menu-content. The
+   translucent greys below work on both light and dark themes. */
+
+.clipshelf-popup {
+    width: 420px;
+    height: 460px;
+    padding: 12px;
+    spacing: 8px;
+}
+
+.clipshelf-header {
+    padding: 0 4px;
+}
+
+.clipshelf-title {
+    font-weight: bold;
+}
+
+.clipshelf-clear {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.9em;
+}
+
+.clipshelf-clear:hover {
+    background-color: rgba(127, 127, 127, 0.2);
+}
+
+.clipshelf-paused {
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    background-color: rgba(230, 160, 0, 0.25);
+}
+
+.clipshelf-search {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background-color: rgba(127, 127, 127, 0.15);
+}
+
+.clipshelf-search:focus {
+    border-color: rgba(127, 127, 127, 0.5);
+}
+
+.clipshelf-list {
+    spacing: 2px;
+}
+
+.clipshelf-row {
+    padding: 2px 4px 2px 0;
+    border-radius: 8px;
+}
+
+.clipshelf-row:hover {
+    background-color: rgba(127, 127, 127, 0.15);
+}
+
+.clipshelf-row:selected {
+    background-color: rgba(127, 127, 127, 0.3);
+}
+
+.clipshelf-row-main {
+    padding: 8px 10px;
+    text-align: left;
+}
+
+.clipshelf-row-action {
+    padding: 6px;
+    border-radius: 6px;
+    color: rgba(127, 127, 127, 1);
+}
+
+.clipshelf-row-action:hover {
+    background-color: rgba(127, 127, 127, 0.25);
+}
+
+.clipshelf-pinned {
+    color: inherit;
+}
+
+.clipshelf-empty {
+    padding: 24px;
+    color: rgba(127, 127, 127, 1);
+}
+
+.clipshelf-footer {
+    padding: 0 4px;
+    font-size: 0.8em;
+    color: rgba(127, 127, 127, 1);
+}
