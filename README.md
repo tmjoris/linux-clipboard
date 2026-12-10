@@ -9,7 +9,7 @@ app you were using.
 ![The clipboard panel with text, a screenshot and a pinned item](screenshots/clipboard.png)
 
 It is built on the [GPaste](https://github.com/Keruspe/GPaste) daemon, which
-records the clipboard in the background. This folder only adds the panel.
+records the clipboard in the background. This repo only adds the panel.
 
 ## Using it
 
@@ -41,8 +41,13 @@ Enter pastes, Delete removes the selected item, Ctrl+P pins it, and Esc closes t
 
 ```sh
 sudo apt install gpaste-2 gir1.2-gpaste-2   # the GPaste daemon (version 45.x)
-tools/install-panel.sh                      # copies this extension into ~/.local/share
+./install.sh                                # copies this extension into ~/.local/share
 ```
+
+If Ubuntu's package servers are out of reach, Debian's GPaste 45.3 packages
+(`gpaste-2`, `gir1.2-gpaste-2`, `libgpaste-2`, `libgpaste-2-common` from
+[deb.debian.org](https://deb.debian.org/debian/pool/main/g/gpaste/)) install
+the same way with `sudo apt install ./*.deb`.
 
 Log out and back in, then run `gnome-extensions enable gpaste-panel@tmjoris.github.io`.
 
@@ -56,3 +61,12 @@ Log out and back in, then run `gnome-extensions enable gpaste-panel@tmjoris.gith
 - `store.js`: pinned items and recent picks, in `~/.local/share/gpaste-panel/`.
   Pinned images are copied there.
 - Emoji come from GNOME Shell's own on-screen keyboard data.
+
+## History
+
+This repo started as Clipshelf, a TypeScript clipboard extension. Its code is
+still in the git history before the commit that removed it.
+
+## License
+
+GPL-3.0, see [LICENSE](LICENSE). GPaste itself is BSD-2-Clause, by Marc-Antoine Perennou.
