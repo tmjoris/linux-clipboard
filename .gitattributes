@@ -1,2 +1,0 @@
-# Keep LF endings so the shell scripts run on Linux even when edited on Windows.
-* text=auto eol=lf
