@@ -1,0 +1,176 @@
+/* GPaste Panel. Light by default, .gpp-dark follows GNOME's dark style. */
+
+.gpp-panel {
+    width: 360px;
+    height: 470px;
+    padding: 0 6px 6px 6px;
+    background-color: #f3f3f3;
+    color: #1b1b1b;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    font-size: 10.5pt;
+}
+
+.gpp-titlebar { height: 30px; }
+.gpp-titlebar-spacer { width: 28px; }
+.gpp-handle {
+    width: 32px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: rgba(0, 0, 0, 0.35);
+}
+.gpp-close-button {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    color: inherit;
+}
+.gpp-close-button-icon { icon-size: 14px; }
+.gpp-close-button:hover { background-color: rgba(0, 0, 0, 0.06); }
+.gpp-close-button:active { background-color: rgba(0, 0, 0, 0.1); }
+
+.gpp-search {
+    margin: 4px 8px 2px 8px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.45);
+    background-color: #fdfdfd;
+    color: inherit;
+    caret-color: #1b1b1b;
+    selection-background-color: #005fb8;
+    selected-color: #ffffff;
+}
+.gpp-search:focus { border-bottom: 2px solid #005fb8; }
+.gpp-search-icon { icon-size: 14px; padding-right: 6px; }
+
+.gpp-tabs { padding: 8px 8px 4px 8px; spacing: 6px; }
+.gpp-tab {
+    width: 40px;
+    height: 38px;
+    border-radius: 4px;
+    color: inherit;
+}
+.gpp-tab:hover, .gpp-tab:focus { background-color: rgba(0, 0, 0, 0.05); }
+.gpp-tab-icon { icon-size: 18px; margin-top: 6px; }
+.gpp-tab-label { font-size: 10pt; font-weight: bold; margin-top: 6px; text-align: center; }
+.gpp-tab-underline {
+    width: 16px;
+    height: 3px;
+    margin-top: 5px;
+    border-radius: 2px;
+    background-color: transparent;
+}
+.gpp-tab:checked .gpp-tab-underline { background-color: #005fb8; }
+
+.gpp-section-header { padding: 10px 10px 6px 10px; }
+.gpp-section-title { font-size: 10.5pt; }
+.gpp-clear-button {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 9.5pt;
+    color: inherit;
+    background-color: #fbfbfb;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom-color: rgba(0, 0, 0, 0.18);
+}
+.gpp-clear-button:hover { background-color: #f6f6f6; }
+.gpp-clear-button:focus { border: 2px solid #1b1b1b; }
+
+.gpp-scroll { padding: 0 2px 0 6px; }
+.gpp-list { spacing: 8px; padding: 2px 6px 4px 0; }
+
+.gpp-card {
+    min-height: 64px;
+    padding: 8px 6px 6px 12px;
+    border-radius: 6px;
+    background-color: #fbfbfb;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-bottom-color: rgba(0, 0, 0, 0.12);
+    color: inherit;
+    text-align: left;
+}
+.gpp-card:hover { background-color: #f6f6f6; }
+.gpp-card:focus { border: 2px solid #1b1b1b; padding: 7px 5px 5px 11px; }
+.gpp-card-text { font-size: 10.5pt; }
+.gpp-dim { color: rgba(0, 0, 0, 0.5); font-style: italic; }
+.gpp-card-image { border-radius: 4px; }
+.gpp-card-side { margin-left: 4px; }
+.gpp-card-actions { spacing: 4px; padding: 0 2px; }
+
+.gpp-small-button {
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    color: rgba(0, 0, 0, 0.7);
+}
+.gpp-small-button-icon { icon-size: 14px; }
+.gpp-small-button:hover { background-color: rgba(0, 0, 0, 0.06); }
+.gpp-small-button:checked { color: #005fb8; }
+
+.gpp-action-button {
+    width: 52px;
+    min-height: 52px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.04);
+    color: inherit;
+}
+.gpp-action-button-icon { icon-size: 18px; }
+.gpp-action-button:hover, .gpp-action-button:focus { background-color: rgba(0, 0, 0, 0.09); }
+
+.gpp-empty { padding: 40px 24px; spacing: 8px; }
+.gpp-empty-title { font-weight: bold; font-size: 11pt; text-align: center; }
+.gpp-empty-body { color: rgba(0, 0, 0, 0.6); text-align: center; }
+
+.gpp-group-title { padding: 10px 4px 4px 4px; font-size: 9.5pt; color: rgba(0, 0, 0, 0.6); }
+.gpp-grid { padding: 0; spacing: 2px; }
+.gpp-row { spacing: 2px; }
+.gpp-pick {
+    border-radius: 4px;
+    color: inherit;
+    padding: 4px;
+}
+.gpp-pick:hover, .gpp-pick:focus { background-color: rgba(0, 0, 0, 0.07); }
+.gpp-pick.gpp-emoji { width: 38px; height: 38px; font-size: 17pt; padding: 0; }
+.gpp-pick.gpp-symbol { width: 38px; height: 38px; font-size: 13pt; padding: 0; }
+.gpp-pick.gpp-kaomoji, .gpp-pick.gpp-recent {
+    padding: 6px 10px;
+    background-color: #fbfbfb;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+/* Dark */
+.gpp-panel.gpp-dark {
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+.gpp-dark .gpp-handle { background-color: rgba(255, 255, 255, 0.45); }
+.gpp-dark .gpp-close-button:hover,
+.gpp-dark .gpp-tab:hover, .gpp-dark .gpp-tab:focus,
+.gpp-dark .gpp-small-button:hover,
+.gpp-dark .gpp-pick:hover, .gpp-dark .gpp-pick:focus { background-color: rgba(255, 255, 255, 0.08); }
+.gpp-dark .gpp-tab:checked .gpp-tab-underline { background-color: #60cdff; }
+.gpp-dark .gpp-small-button { color: rgba(255, 255, 255, 0.8); }
+.gpp-dark .gpp-small-button:checked { color: #60cdff; }
+.gpp-dark .gpp-clear-button,
+.gpp-dark .gpp-card,
+.gpp-dark .gpp-pick.gpp-kaomoji, .gpp-dark .gpp-pick.gpp-recent {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.07);
+    border-bottom-color: rgba(255, 255, 255, 0.04);
+}
+.gpp-dark .gpp-card:hover, .gpp-dark .gpp-clear-button:hover { background-color: rgba(255, 255, 255, 0.09); }
+.gpp-dark .gpp-card:focus, .gpp-dark .gpp-clear-button:focus { border: 2px solid #ffffff; }
+.gpp-dark .gpp-action-button { background-color: rgba(255, 255, 255, 0.06); }
+.gpp-dark .gpp-action-button:hover, .gpp-dark .gpp-action-button:focus { background-color: rgba(255, 255, 255, 0.12); }
+.gpp-dark .gpp-dim, .gpp-dark .gpp-empty-body, .gpp-dark .gpp-group-title { color: rgba(255, 255, 255, 0.6); }
+.gpp-dark .gpp-search {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.08);
+    border-bottom-color: rgba(255, 255, 255, 0.5);
+    caret-color: #ffffff;
+}
+.gpp-dark .gpp-search:focus { border-bottom: 2px solid #60cdff; }
