@@ -59,8 +59,9 @@ cd linux-clipboard
 It starts at your next login. To start it right away instead, press Alt+F2,
 type `lg`, press Enter, and paste the line that `install.sh` prints into the box
 at the bottom of that window (GNOME's Looking Glass console), then press Esc.
-That line does what GNOME does when you install an extension from
-extensions.gnome.org: it loads the extension into the running desktop.
+
+Updating works the same way: `git pull`, `./install.sh`, then paste the new line
+it prints. No logout is needed.
 
 ### Coming from GPaste Panel
 
@@ -83,6 +84,13 @@ After that GPaste is no longer used. You can remove it with
   clipboard isn't touched.
 - `extension.js`: claims Super+V and frees it from the notification list.
 - Emoji come from GNOME Shell's own on-screen keyboard data.
+- Starting or updating without logging out: GNOME caches an extension's code by
+  file path, so `install.sh` also copies it to a new folder under
+  `~/.local/share/linux-clipboard/live/`, and the Looking Glass line unloads the
+  running copy and loads that folder. Two things keep this working: the class
+  names in `panel.js` get a new suffix on every load (GNOME can't register the
+  same name twice), and `version` in `metadata.json` stays the same (GNOME
+  refuses to reload a different version without a logout).
 
 ## History
 
