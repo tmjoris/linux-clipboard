@@ -31,11 +31,21 @@ if wanted != enabled:
 if uuid in disabled:
     subprocess.run(["gsettings", "set", "org.gnome.shell", "disabled-extensions", str([u for u in disabled if u != uuid])], check=True)
 PY
+# GNOME caches an extension's code by file path, so a running copy can only be
+# replaced by loading the new code from a folder it has not seen. Keep the
+# newest two such folders (the running one and this one).
+live_root="${XDG_DATA_HOME:-$HOME/.local/share}/linux-clipboard/live"
+live="$live_root/$(date +%s%N)/$uuid"
+mkdir -p "$live"
+cp "$here"/*.js "$here"/metadata.json "$here"/stylesheet.css "$live"/
+ls -1d "$live_root"/*/ 2>/dev/null | sort -r | tail -n +3 | xargs -r rm -rf
+
 echo "Installed to $dest"
 echo
-echo "It starts at your next login. To start it now instead, press Alt+F2, type lg,"
-echo "press Enter, paste this line into the box at the bottom and press Enter:"
+echo "It starts (or updates) at your next login. To start or update it now"
+echo "instead, press Alt+F2, type lg, press Enter, paste this line into the box"
+echo "at the bottom and press Enter:"
 echo
-echo "const m=Main.extensionManager, u='$uuid'; await m.loadExtension(m.createExtensionObject(u, Gio.File.new_for_path('$dest'), 2)); m.enableExtension(u)"
+echo "const m=Main.extensionManager, u='$uuid', o=m.lookup(u); if (o) await m.unloadExtension(o); await m.loadExtension(m.createExtensionObject(u, Gio.File.new_for_path('$live'), 2))"
 echo
 echo "Then press Esc and use Super+V."
