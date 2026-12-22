@@ -1,5 +1,5 @@
 /*
- * This file is part of GPaste Panel, a fork of GPaste.
+ * This file is part of Linux Clipboard.
  *
  * Puts content on the clipboard and pastes it into the window that was
  * focused before the panel opened, the way Windows' Win+V does.

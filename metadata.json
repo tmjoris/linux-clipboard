@@ -1,9 +1,9 @@
 {
-    "uuid": "gpaste-panel@tmjoris.github.io",
-    "name": "GPaste Panel",
-    "description": "Clipboard history popup on Super+V, built on the GPaste daemon: text, screenshots and images, pinning, emoji, kaomoji and symbols.",
+    "uuid": "linux-clipboard@tmjoris.github.io",
+    "name": "Linux Clipboard",
+    "description": "Windows-style clipboard history on Super+V: text, screenshots and pictures, pinning, emoji, kaomoji and symbols. History is saved in ~/.local/share/linux-clipboard; copies that password managers mark as secret are never saved.",
     "shell-version": [ "46", "47", "48", "49", "50" ],
     "session-modes": [ "user" ],
     "url": "https://github.com/tmjoris/linux-clipboard",
-    "version": 1
+    "version": 2
 }

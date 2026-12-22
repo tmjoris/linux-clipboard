@@ -1,5 +1,5 @@
 /*
- * This file is part of GPaste Panel, a fork of GPaste.
+ * This file is part of Linux Clipboard.
  *
  * Kaomoji and symbol sets for the panel's tabs. Emoji come from GNOME Shell's
  * own on-screen keyboard data at runtime.
