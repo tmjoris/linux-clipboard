@@ -1,5 +1,5 @@
 /*
- * This file is part of GPaste Panel, a fork of GPaste.
+ * This file is part of Linux Clipboard.
  *
  * The Super+V popup: a floating panel with tabs (recent, emoji, kaomoji,
  * symbols, clipboard) and a clipboard history of text and image cards.
@@ -13,7 +13,6 @@ import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
-import GPaste from 'gi://GPaste?version=2';
 import Graphene from 'gi://Graphene';
 import Pango from 'gi://Pango';
 import Shell from 'gi://Shell';
@@ -21,7 +20,6 @@ import St from 'gi://St';
 
 import {KAOMOJI, SYMBOLS} from './data.js';
 
-const MAX_ITEMS = 25;            // Windows keeps 25 entries
 const TEXT_PREVIEW_CHARS = 280;
 const TEXT_PREVIEW_LINES = 4;
 const IMAGE_MAX_HEIGHT = 150;
@@ -97,8 +95,8 @@ const Card = GObject.registerClass({
         side.add_child(this._pin);
         row.add_child(side);
 
-        // Revealed by "…": delete (and paste as plain text, which is what every
-        // paste is here, since GPaste stores text without formatting).
+        // Revealed by "…": delete. (Windows also offers "paste as text" here;
+        // text is always stored and pasted as plain text, so it isn't needed.)
         this._actions = new St.BoxLayout({style_class: 'gpp-card-actions', visible: false});
         const del = iconButton('user-trash-symbolic', 'gpp-action-button', 'Delete');
         del.connect('clicked', () => this.emit('delete'));
@@ -117,12 +115,7 @@ const Card = GObject.registerClass({
         }
         let text = value;
         let style = 'gpp-card-text';
-        if (kind === 'Password') {
-            text = '••••••••';
-        } else if (kind === 'Uris') {
-            text = value.split('\n').filter(Boolean)
-                .map(u => `📄 ${GLib.path_get_basename(u.replace(/^file:\/\//, ''))}`).join('\n');
-        } else if (/^\s*$/.test(value)) {
+        if (/^\s*$/.test(value)) {
             text = `(${value.length} blank characters)`;
             style += ' gpp-dim';
         }
@@ -203,7 +196,6 @@ export const ClipboardPanel = GObject.registerClass({
         });
         this._store = store;
         this._paster = paster;
-        this._client = null;
         this._grab = null;
         this._targetWindow = null;
         this._tab = 'clipboard';
@@ -228,84 +220,16 @@ export const ClipboardPanel = GObject.registerClass({
         });
         this.connect('key-press-event', (_a, event) => this._onKeyPress(event));
 
-        this._connectClient();
-    }
-
-    /* ---- daemon ---- */
-
-    // Connect to the GPaste daemon (D-Bus starts it if needed). Called again
-    // on demand if it was not reachable at login.
-    _connectClient() {
-        if (this._connecting)
-            return this._connecting;
-        this._connecting = new Promise(resolve => {
-            GPaste.Client.new((_obj, result) => {
-                this._connecting = null;
-                try {
-                    this._client = GPaste.Client.new_finish(result);
-                } catch (e) {
-                    logError(e, 'GPaste Panel: GPaste daemon not reachable');
-                    this._client = null;
-                    resolve(false);
-                    return;
-                }
-                this._updateId = this._client.connect('update', () => {
-                    if (this.visible && this._tab === 'clipboard')
-                        this._refreshHistory();
-                });
-                // Images are off by default in GPaste; this panel is about images too.
-                try {
-                    const s = new Gio.Settings({schema_id: 'org.gnome.GPaste'});
-                    if (!s.get_boolean('images-support'))
-                        s.set_boolean('images-support', true);
-                } catch (e) {
-                    logError(e, 'GPaste Panel: could not enable image support');
-                }
-                resolve(true);
-            });
-        });
-        return this._connecting;
-    }
-
-    _call(method, ...args) {
-        return new Promise((resolve, reject) => {
-            this._client[method](...args, (client, result) => {
-                try {
-                    resolve(client[`${method}_finish`](result));
-                } catch (e) {
-                    reject(e);
-                }
-            });
+        // Live updates while the panel is open (copying something with it open,
+        // or a change from pin, delete and clear).
+        this._storeListener = store.connectChanged(() => {
+            if (this.visible && this._tab === 'clipboard')
+                this._refreshHistory();
         });
     }
 
-    async _loadHistory() {
-        if (!this._client)
-            await this._connectClient();
-        if (!this._client)
-            return null;
-        const items = (await this._call('get_raw_history')).slice(0, MAX_ITEMS);
-        const kinds = await Promise.all(items.map(i =>
-            this._call('get_element_kind', i.get_uuid()).catch(() => GPaste.ItemKind.TEXT)));
-        const kindName = {
-            [GPaste.ItemKind.TEXT]: 'Text',
-            [GPaste.ItemKind.URIS]: 'Uris',
-            [GPaste.ItemKind.IMAGE]: 'Image',
-            [GPaste.ItemKind.PASSWORD]: 'Password',
-        };
-        const entries = items.map((item, n) => {
-            const kind = kindName[kinds[n]] ?? 'Text';
-            const value = item.get_value();
-            return {uuid: item.get_uuid(), kind, value, pinned: !!this._store.findPinned(kind, value)};
-        });
-        // Pinned items that GPaste no longer has (cleared, or pushed out of its history).
-        const seen = new Set(entries.map(e => `${e.kind}:${e.kind === 'Image' ? GLib.path_get_basename(e.value) : e.value}`));
-        for (const p of this._store.pinned) {
-            const key = `${p.kind}:${p.kind === 'Image' ? GLib.path_get_basename(p.value) : p.value}`;
-            if (!seen.has(key))
-                entries.push({uuid: null, kind: p.kind, value: p.value, pinned: true});
-        }
-        return entries;
+    _loadHistory() {
+        return this._store.history.map(e => ({...e}));
     }
 
     /* ---- UI ---- */
@@ -425,8 +349,8 @@ export const ClipboardPanel = GObject.registerClass({
         try {
             entries = await this._loadHistory();
         } catch (e) {
-            logError(e, 'GPaste Panel: could not read history');
-            entries = null;
+            logError(e, 'Linux Clipboard: could not read history');
+            entries = [];
         }
         if (token !== this._refreshToken || this._tab !== 'clipboard')
             return;
@@ -434,12 +358,8 @@ export const ClipboardPanel = GObject.registerClass({
         const focused = global.stage.get_key_focus();
         const hadFocusIndex = this._list.get_children().indexOf(focused);
         this._list.destroy_all_children();
-        this._history = entries ?? [];
+        this._history = entries;
 
-        if (entries === null) {
-            this._showMessage('GPaste is not running', 'Install it with: sudo apt install gpaste-2');
-            return;
-        }
         if (entries.length === 0) {
             this._showMessage('Nothing here yet', 'Copy text, a picture or a screenshot and it will show up here.');
             return;
@@ -586,55 +506,29 @@ export const ClipboardPanel = GObject.registerClass({
     _activate(entry) {
         const window = this._targetWindow;
         try {
-            if (entry.kind === 'Image') {
+            if (entry.kind === 'Image')
                 this._paster.setImage(entry.value);
-            } else if (entry.kind === 'Uris' && entry.uuid && this._client) {
-                // GPaste knows how to offer a file list to file managers.
-                this._client.select(entry.uuid, null);
-            } else {
+            else
                 this._paster.setText(entry.value);
-            }
         } catch (e) {
-            logError(e, 'GPaste Panel: could not set clipboard');
+            logError(e, 'Linux Clipboard: could not set clipboard');
             return;
         }
         this.close();
-        this._paster.paste(window, entry.kind === 'Uris' ? 250 : 120);
+        this._paster.paste(window);
     }
 
+    // Each of these saves and fires the store's change signal, which redraws the list.
     _togglePin(card) {
-        const {kind, value} = card.entry;
-        if (card.entry.pinned)
-            this._store.unpin(kind, value);
-        else
-            this._store.pin(kind, value);
-        card.setPinned(!!this._store.findPinned(kind, value));
+        this._store.setPinned(card.entry.id, !card.entry.pinned);
     }
 
-    async _delete(entry) {
-        if (entry.pinned)
-            this._store.unpin(entry.kind, entry.value);
-        if (entry.uuid && this._client) {
-            try {
-                await this._call('delete', entry.uuid);
-            } catch (e) {
-                logError(e, 'GPaste Panel: delete failed');
-            }
-        }
-        this._refreshHistory();
+    _delete(entry) {
+        this._store.remove(entry.id);
     }
 
-    async _clearHistory() {
-        // Like Windows: everything goes except pinned items.
-        if (!this._client)
-            return;
-        try {
-            const name = await this._call('get_history_name');
-            await this._call('empty_history', name);
-        } catch (e) {
-            logError(e, 'GPaste Panel: clear failed');
-        }
-        this._refreshHistory();
+    _clearHistory() {
+        this._store.clear();
     }
 
     /* ---- open, close, position ---- */
@@ -789,9 +683,7 @@ export const ClipboardPanel = GObject.registerClass({
 
     destroy() {
         this.close();
-        if (this._updateId && this._client)
-            this._client.disconnect(this._updateId);
-        this._client = null;
+        this._store.disconnectChanged(this._storeListener);
         this._interfaceSettings.disconnect(this._schemeId);
         Main.layoutManager.removeChrome(this);
         super.destroy();

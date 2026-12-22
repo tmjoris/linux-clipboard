@@ -1,9 +1,7 @@
 /*
- * This file is part of GPaste Panel, a fork of GPaste.
+ * This file is part of Linux Clipboard.
  *
- * Copyright (c) 2010-2023, Marc-Antoine Perennou <Marc-Antoine@Perennou.com>
- *
- * Opens the clipboard panel on Super+V. GNOME binds Super+V to the
+ * Records the clipboard and opens the clipboard panel on Super+V. GNOME binds Super+V to the
  * notification list, so that binding is moved off Super+V while the
  * extension is on (Super+M still opens notifications) and put back on disable.
  */
@@ -19,15 +17,17 @@ import Shell from 'gi://Shell';
 import {ClipboardPanel} from './panel.js';
 import {Paster} from './paste.js';
 import {Store} from './store.js';
+import {ClipboardWatcher} from './watcher.js';
 
 const ACCELERATOR = '<Super>v';
 const isSuperV = k => k.toLowerCase() === ACCELERATOR.toLowerCase();
 const SHELL_KEYS = 'org.gnome.shell.keybindings';
 const TRAY_KEY = 'toggle-message-tray';
 
-export default class GPastePanelExtension extends Extension {
+export default class LinuxClipboardExtension extends Extension {
     enable() {
         this._store = new Store();
+        this._watcher = new ClipboardWatcher(this._store);
         this._paster = new Paster();
         this._panel = new ClipboardPanel(this._store, this._paster);
 
@@ -48,7 +48,7 @@ export default class GPastePanelExtension extends Extension {
             } else if (++tries < 20) {
                 return GLib.SOURCE_CONTINUE;
             } else {
-                console.warn('GPaste Panel: could not grab Super+V, another shortcut uses it');
+                console.warn('Linux Clipboard: could not grab Super+V, another shortcut uses it');
             }
             this._grabId = 0;
             return GLib.SOURCE_REMOVE;
@@ -68,6 +68,8 @@ export default class GPastePanelExtension extends Extension {
         }
         this._action = 0;
 
+        this._watcher?.destroy();
+        this._watcher = null;
         this._panel?.destroy();
         this._panel = null;
         this._paster?.destroy();
