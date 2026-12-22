@@ -248,7 +248,8 @@ export const ClipboardPanel = GObject.registerClass({
         close.connect('clicked', () => this.close());
         titleBar.add_child(close);
         titleBar.connect('button-press-event', (_a, event) => {
-            if (event.get_button() !== Clutter.BUTTON_PRIMARY)
+            // Presses on the close button are the button's, not a drag.
+            if (event.get_button() !== Clutter.BUTTON_PRIMARY || close.contains(global.stage.get_event_actor(event)))
                 return Clutter.EVENT_PROPAGATE;
             const [x, y] = event.get_coords();
             this._drag = {dx: x - this._panel.x, dy: y - this._panel.y};
