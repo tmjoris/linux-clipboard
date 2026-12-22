@@ -655,7 +655,10 @@ export const ClipboardPanel = GObject.registerClass({
         this.visible = true;
         Main.layoutManager.uiGroup.set_child_above_sibling(this, null);
         this._grab = Main.pushModal(this, {actionMode: Shell.ActionMode.POPUP});
-        if ((this._grab.get_seat_state() & Clutter.GrabState.KEYBOARD) === 0) {
+        // GNOME 46–49 can refuse the keyboard (another grab is active); GNOME 50
+        // dropped get_seat_state() and its own popups no longer check.
+        const seatState = this._grab.get_seat_state?.();
+        if (seatState !== undefined && (seatState & Clutter.GrabState.KEYBOARD) === 0) {
             Main.popModal(this._grab);
             this._grab = null;
             this.visible = false;
