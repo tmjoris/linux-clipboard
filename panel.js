@@ -24,6 +24,10 @@ const TEXT_PREVIEW_CHARS = 280;
 const TEXT_PREVIEW_LINES = 4;
 const IMAGE_MAX_HEIGHT = 150;
 
+// GObject type names can't be registered twice in one GNOME session. A unique
+// suffix per load lets the extension be reloaded without logging out.
+const LOAD_ID = GLib.uuid_string_random().replace(/-/g, '');
+
 const EMOJI_SECTIONS = [
     {first: 'grinning face', label: 'Smileys'},
     {first: 'selfie', label: 'People'},
@@ -63,6 +67,7 @@ function textPreview(text) {
 
 /* One clipboard entry: text, image, file list or password. */
 const Card = GObject.registerClass({
+    GTypeName: `LinuxClipboardCard_${LOAD_ID}`,
     Signals: {
         'activate': {},
         'pin-toggled': {},
@@ -186,6 +191,7 @@ const Card = GObject.registerClass({
 });
 
 export const ClipboardPanel = GObject.registerClass({
+    GTypeName: `LinuxClipboardPanel_${LOAD_ID}`,
 }, class ClipboardPanel extends St.Widget {
     _init(store, paster) {
         super._init({
